@@ -1,0 +1,318 @@
+openapi: 3.0.1
+info:
+  title: Real Estate API
+  version: 0.1.0
+paths:
+  /api/v1/project/:
+    post:
+      summary: Select Project
+      operationId: select_project_api_v1_project__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectProjectRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/SectorResponse'
+                type: array
+                title: Response Select Project Api V1 Project  Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/sector/:
+    post:
+      summary: Select Sector
+      operationId: select_sector_api_v1_sector__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectSectorRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/TowerResponse'
+                type: array
+                title: Response Select Sector Api V1 Sector  Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/tower/:
+    post:
+      summary: Select Tower
+      operationId: select_tower_api_v1_tower__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectTowerRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/FloorResponse'
+                type: array
+                title: Response Select Tower Api V1 Tower  Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/floor/:
+    post:
+      summary: Select Floor
+      operationId: select_floor_api_v1_floor__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectFloorRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/ApartmentResponse'
+                type: array
+                title: Response Select Floor Api V1 Floor  Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/apartment/:
+    post:
+      summary: Select Apartment
+      operationId: select_apartment_api_v1_apartment__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectApartmentRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApartmentResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/pricing/:
+    post:
+      summary: Get Pricing
+      operationId: get_pricing_api_v1_pricing__post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PricingRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PricingResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    ApartmentResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        apartment_number:
+          type: string
+          title: Apartment Number
+        address:
+          type: string
+          title: Address
+        layout_type:
+          type: string
+          title: Layout Type
+      type: object
+      required:
+        - id
+        - apartment_number
+        - address
+        - layout_type
+      title: ApartmentResponse
+    FloorResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        floor_number:
+          type: integer
+          title: Floor Number
+      type: object
+      required:
+        - id
+        - floor_number
+      title: FloorResponse
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    PricingRequest:
+      properties:
+        apartment_id:
+          type: integer
+          title: Apartment Id
+      type: object
+      required:
+        - apartment_id
+      title: PricingRequest
+    PricingResponse:
+      properties:
+        unit_price:
+          type: number
+          title: Unit Price
+        appraised_price:
+          type: number
+          title: Appraised Price
+        updated_at:
+          type: string
+          title: Updated At
+      type: object
+      required:
+        - unit_price
+        - appraised_price
+        - updated_at
+      title: PricingResponse
+    SectorResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        sector_name:
+          type: string
+          title: Sector Name
+      type: object
+      required:
+        - id
+        - sector_name
+      title: SectorResponse
+    SelectApartmentRequest:
+      properties:
+        apartment_number:
+          type: string
+          title: Apartment Number
+      type: object
+      required:
+        - apartment_number
+      title: SelectApartmentRequest
+    SelectFloorRequest:
+      properties:
+        floor_number:
+          type: integer
+          title: Floor Number
+      type: object
+      required:
+        - floor_number
+      title: SelectFloorRequest
+    SelectProjectRequest:
+      properties:
+        project_name:
+          type: string
+          title: Project Name
+      type: object
+      required:
+        - project_name
+      title: SelectProjectRequest
+    SelectSectorRequest:
+      properties:
+        sector_name:
+          type: string
+          title: Sector Name
+      type: object
+      required:
+        - sector_name
+      title: SelectSectorRequest
+    SelectTowerRequest:
+      properties:
+        tower_name:
+          type: string
+          title: Tower Name
+      type: object
+      required:
+        - tower_name
+      title: SelectTowerRequest
+    TowerResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        tower_name:
+          type: string
+          title: Tower Name
+      type: object
+      required:
+        - id
+        - tower_name
+      title: TowerResponse
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+              - type: string
+              - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+        - loc
+        - msg
+        - type
+      title: ValidationError
